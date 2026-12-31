@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>StudioCat: Apple Studio Display brightness on Windows 11</title>
+  <meta name="description" content="Change the brightness of an Apple Studio Display from Windows 11, or let it follow the light in the room. No driver, no administrator rights.">
+  <meta name="theme-color" content="#b9d2f8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="StudioCat: Apple Studio Display brightness on Windows 11">
+  <meta property="og:description" content="A brightness slider, hotkeys and auto-brightness for your Studio Display.">
+  <meta property="og:url" content="https://askmeifimacat.github.io/studio-cat-releases/">
+  <meta property="og:image" content="https://askmeifimacat.github.io/studio-cat-releases/assets/icon.png">
+  <meta property="og:image:alt" content="A Studio Display with orange cat ears and eyes">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+  <script src="downloads.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">StudioCat</a>
+    <nav aria-label="On this page">
+      <a href="#setup">Your setup</a>
+      <a href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="title">
+      <div class="scene wrap">
+        <div class="pitch">
+          <h1 id="title">Dim your Studio Display from Windows</h1>
+          <p class="lede">StudioCat gives the Apple Studio Display a brightness slider and hotkeys on Windows 11. Turn on auto-brightness, and the screen follows the light in the room, as a cat's eyes do.</p>
+          <p><a class="button" id="get" href="#download">Get StudioCat</a></p>
+        </div>
+
+        <!-- The app's icon, with pupils. demo.js changes the screen, the glow and the eyes. -->
+        <svg class="display" viewBox="0 0 256 248" role="img" aria-label="A Studio Display with cat ears, and a cat's eyes and nose on its screen">
+          <defs>
+            <radialGradient id="light">
+              <stop offset="0.35" stop-color="#8fe3e6" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#8fe3e6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="glow" cx="128" cy="132" rx="215" ry="165" fill="url(#light)"/>
+          <path d="M25 57 36 0l54 57zM231 57 220 0l-54 57z" fill="#f28c28"/>
+          <path d="M96 206h64v28H96z" fill="#8e939e"/>
+          <rect x="72" y="232" width="112" height="16" rx="5" fill="#adb2bd"/>
+          <rect y="56" width="256" height="152" rx="16" fill="#adb2bd"/>
+          <rect class="screen" x="11" y="67" width="234" height="130" rx="8"/>
+          <g class="eyes">
+            <ellipse cx="80" cy="124" rx="19" ry="25" fill="#f28c28"/>
+            <ellipse cx="176" cy="124" rx="19" ry="25" fill="#f28c28"/>
+            <ellipse class="pupil" cx="80" cy="124" rx="8" ry="21" fill="#1b1c22"/>
+            <ellipse class="pupil" cx="176" cy="124" rx="8" ry="21" fill="#1b1c22"/>
+          </g>
+          <path d="M112 156h32l-16 18z" fill="#ff9fae"/>
+        </svg>
+      </div>
+
+      <div class="desk">
+        <div class="demo wrap" id="demo" hidden>
+          <div class="room">
+            <h2><label for="light-level">Change the light in the room</label></h2>
+            <input class="daylight" id="light-level" type="range" min="0" max="100" value="44">
+            <p class="ends" aria-hidden="true"><span>Lights off</span><span>Sunlight</span></p>
+            <p id="learned" role="status">The screen follows. If you don't like its brightness, change that too: StudioCat learns from it.</p>
+            <p><button class="plain" id="reset" type="button" hidden>Reset learned levels</button></p>
+          </div>
+
+          <div class="panel" role="group" aria-label="StudioCat's panel">
+            <p class="reading"><label for="brightness">Brightness</label> <output id="percent" for="brightness light-level">46%</output></p>
+            <input id="brightness" type="range" min="0" max="100" value="46">
+            <p><label class="check"><input id="auto" type="checkbox" checked> Auto-brightness</label></p>
+            <p class="status">Studio Display connected<br><span id="auto-status">Auto-brightness is on.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="learns-title">
+      <h2 id="learns-title">It learns the levels you like</h2>
+      <div class="text">
+        <p>Auto-brightness reads the light sensor built into the display. When a level doesn't suit you, just change it. Leave it there for 5 seconds, and StudioCat remembers it for similar light.</p>
+        <p>When the light changes, StudioCat waits 5 to 10 seconds, then fades to the new level. Someone walking past your desk doesn't make the screen flicker. The demo above skips the wait.</p>
+        <p>Auto-brightness is off until you turn it on, and you can make it forget what it learned.</p>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="controls-title">
+      <h2 id="controls-title">It stays out of the way</h2>
+      <dl class="text">
+        <div>
+          <dt>Click the cat</dt>
+          <dd>StudioCat lives in the notification area. Its panel has the slider, auto-brightness and the settings.</dd>
+        </div>
+        <div>
+          <dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Up</kbd> or <kbd>Down</kbd></dt>
+          <dd>Brightens or dims the screen by 5 points in any app. You can pick other keys.</dd>
+        </div>
+        <div>
+          <dt>Sleep, wake, unplug</dt>
+          <dd>StudioCat finds the display again by itself. It can also start with Windows.</dd>
+        </div>
+        <div>
+          <dt>Never online</dt>
+          <dd>Your settings and what it learned stay in a file on your computer.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block wrap" id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Check your setup</h2>
+      <div class="text fits">
+        <div>
+          <h3>You need</h3>
+          <ul>
+            <li>Windows 11</li>
+            <li>An Apple Studio Display, 1st generation</li>
+            <li>A USB-C or Thunderbolt connection that carries data</li>
+          </ul>
+          <p>No driver, and no administrator rights.</p>
+        </div>
+        <div>
+          <h3>It won't work with</h3>
+          <ul>
+            <li>The 2nd-generation Studio Display, the Studio Display XDR or the Pro Display XDR</li>
+            <li>A video-only cable or adapter: you get a picture, but no brightness control</li>
+          </ul>
+          <p>With several Studio Displays, it controls one of them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Download StudioCat</h2>
+      <div class="text">
+        <p id="release">Every version is on the <a href="https://github.com/AskMeIfImACat/studio-cat-releases/releases">releases page</a>.</p>
+        <ul class="files" id="files" hidden></ul>
+        <div id="install">
+          <p>Unzip it into a folder you'll keep, then open StudioCat.exe. Windows may say it protected your PC, as StudioCat isn't signed: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+          <p>No window opens: look for the cat in the notification area, maybe behind the arrow.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p><a href="https://github.com/AskMeIfImACat/studio-cat-releases">StudioCat on GitHub</a></p>
+    <p>This page has no cookies and no trackers. It only asks GitHub for the latest release.</p>
+    <p>StudioCat isn't made or endorsed by Apple. Studio Display is a trademark of Apple Inc.</p>
+  </footer>
+</body>
+</html>

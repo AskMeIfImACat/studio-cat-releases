@@ -1,0 +1,249 @@
+/* The page is the room: its wall goes from night to sunlight with the light slider (demo.js). The orange is the cat's. */
+:root {
+  color-scheme: light;
+  --wall: #b9d2f8;
+  --ink: #0d1230;
+  --desk: #0d1230;
+  --panel: #f7f9fe;
+  --panel-ink: #0d1230;
+  --fur: #f28c28;
+  --on-fur: #1f1000;
+  --glow: 0;
+  --screen: rgb(47 134 148);
+  --display: Bahnschrift, "DIN Alternate", "Segoe UI Variable Display", system-ui, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+}
+
+:root[data-room="dark"] {
+  color-scheme: dark;
+  --wall: #1b2754;
+  --ink: #ffffff;
+  --desk: #060a1c;
+  --panel: #262b3d;
+  --panel-ink: #ffffff;
+}
+
+/* The same, before the script runs. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-room]) {
+    color-scheme: dark;
+    --wall: #1b2754;
+    --ink: #ffffff;
+    --desk: #060a1c;
+    --panel: #262b3d;
+    --panel-ink: #ffffff;
+    --glow: 0.5;
+    --screen: rgb(37 81 92);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--body);
+  overflow-wrap: break-word;
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+h1, h2, h3, dt, .brand, .button {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 1.3rem + 4.4vw, 4.75rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.4rem); letter-spacing: -0.01em; }
+h3, dt { font-size: 1.25rem; line-height: 1.35; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.16em; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main:focus { outline: none; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+kbd {
+  display: inline-block;
+  padding: 0 0.45em;
+  border: 1.5px solid currentColor;
+  border-radius: 0.3em;
+  font: 600 0.8em/1.6 var(--body);
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  color: var(--panel-ink);
+  transform: translateY(-110%);
+}
+.skip:focus { transform: none; }
+
+/* Header */
+
+.top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 1rem;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.4rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.5rem; }
+.top nav a { padding-block: 0.6rem; }
+
+/* The room: the display stands on the desk, which the demo's controls are on */
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: end;
+  padding-top: clamp(0.5rem, 2vw, 2rem);
+}
+.pitch { position: relative; z-index: 1; align-self: center; padding-bottom: 2.5rem; }
+.lede { max-width: 33rem; margin-block: 1.5rem 2rem; font-size: 1.1875rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--fur);
+  color: var(--on-fur);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.button:hover { background: #ffa347; }
+
+.display { display: block; width: 100%; max-height: 62vh; overflow: visible; }
+.glow { opacity: var(--glow); pointer-events: none; }
+.screen { fill: var(--screen); }
+.eyes { transform-box: fill-box; transform-origin: center; }
+.eyes.blink { animation: blink 0.9s ease-in-out; }
+/* Slow, as cats do to people they trust. */
+@keyframes blink { 40%, 60% { transform: scaleY(0.06); } }
+
+.desk { position: relative; background: var(--desk); color: #fff; }
+
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21.25rem);
+  gap: 2rem clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-block: 2rem 2.5rem;
+}
+.room h2 { font-size: 1.5rem; }
+.room > * + * { margin-top: 0.875rem; }
+.room .ends { display: flex; justify-content: space-between; margin-top: 0.25rem; font-size: 0.9375rem; }
+#learned { max-width: 36rem; min-height: 3.2em; }
+
+.plain { padding: 0.45rem 0.9rem; border: 1.5px solid currentColor; border-radius: 0.4rem; background: none; }
+.plain:hover { background: #ffffff24; }
+
+input[type="range"] { display: block; width: 100%; height: 2rem; margin: 0; accent-color: var(--fur); cursor: pointer; }
+
+.daylight { appearance: none; background: none; }
+.daylight::-webkit-slider-runnable-track {
+  height: 1.125rem;
+  border: 2px solid #fff;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #0b1026, #1b2754 14%, #42579c 29%, #8fa8e0 31%, #b9d2f8 44%, #d6e6fd 61%, #fff3bd);
+}
+.daylight::-moz-range-track {
+  height: 0.875rem;
+  border: 2px solid #fff;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #0b1026, #1b2754 14%, #42579c 29%, #8fa8e0 31%, #b9d2f8 44%, #d6e6fd 61%, #fff3bd);
+}
+.daylight::-webkit-slider-thumb {
+  appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.5625rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--fur);
+}
+.daylight::-moz-range-thumb { width: 1.625rem; height: 1.625rem; border: 3px solid #fff; border-radius: 50%; background: var(--fur); }
+
+/* The app's own panel */
+.panel {
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--panel-ink);
+  font-size: 0.9375rem;
+}
+.reading { display: flex; justify-content: space-between; }
+.reading label { font-weight: 600; }
+.reading output { font-variant-numeric: tabular-nums; }
+.check { display: inline-flex; align-items: center; gap: 0.6rem; padding-block: 0.35rem; cursor: pointer; }
+.check input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--fur); }
+.status { margin-top: 0.25rem; }
+
+/* The rest */
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 1.25rem clamp(1.5rem, 5vw, 4.5rem);
+  padding-top: clamp(3.5rem, 8vw, 6.5rem);
+}
+.block > h2 { max-width: 12em; }
+.text > * { max-width: 40rem; }
+.text > * + * { margin-top: 1rem; }
+
+dl.text, .fits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+dl.text > *, .fits > * { margin-top: 0; }
+dd { margin-top: 0.35rem; }
+
+.fits li { margin-top: 0.5rem; padding-left: 1.1rem; text-indent: -1.1rem; }
+.fits li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.6rem; border-radius: 50%; background: currentColor; text-indent: 0; vertical-align: 0.1em; }
+.fits p { margin-top: 1rem; }
+
+.files { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+#install > * + * { margin-top: 1rem; }
+
+footer { padding-block: clamp(3.5rem, 8vw, 6.5rem) 2.5rem; font-size: 0.9375rem; }
+footer p + p { margin-top: 0.4rem; }
+
+@media (max-width: 47rem) {
+  .scene, .demo, .block { grid-template-columns: minmax(0, 1fr); }
+  .scene { gap: 0; }
+  .display { max-width: 24rem; margin-inline: auto; }
+}
+@media (max-width: 34rem) {
+  dl.text, .fits { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body, .desk, .panel { transition: background-color 0.25s, color 0.25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .eyes.blink { animation: none; }
+}
