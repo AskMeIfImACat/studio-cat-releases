@@ -66,11 +66,11 @@ When the light changes, StudioCat waits 5 to 10 seconds before it fades to the n
 
 ## Privacy
 
-StudioCat never goes online. Your settings and what auto-brightness has learned stay on your computer, in
-`%LOCALAPPDATA%\StudioCat\settings.json`.
+Your settings and what auto-brightness has learned stay on your computer, in `%LOCALAPPDATA%\StudioCat\settings.json`.
 
-This also means that it can't tell you about new versions: look for them in the
-[releases](https://github.com/AskMeIfImACat/studio-cat-releases/releases).
+StudioCat only goes online to ask GitHub, when it starts and about once a day, whether there's a newer version. If there
+is, right-click the cat and choose **Update available** to open its download page. StudioCat downloads and installs
+nothing itself. To stop it from asking, turn off **Check for updates** in **Settings**.
 
 ## Removing it
 
