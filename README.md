@@ -10,10 +10,6 @@
   <a href="https://github.com/AskMeIfImACat/studio-cat-releases/releases"><b>Download</b></a>
 </p>
 
-> [!NOTE]
-> The first version isn't out yet. To hear about it, choose **Watch** at the top of this page, then **Custom** and
-> **Releases**.
-
 StudioCat gives the Studio Display a brightness slider and hotkeys on Windows 11. Its auto-brightness reads the light
 sensor built into the display, and learns the levels you like.
 
